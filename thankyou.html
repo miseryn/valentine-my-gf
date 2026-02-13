@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thank you</title>
+    <link rel="stylesheet" href="css/lastpage.css" />
+    <style>
+      /* Layout Fix Utama */
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        text-align: center;
+        overflow-x: hidden;
+        background-color: #fff5e4; /* Warna dasar project kamu */
+        color: #ff9494;
+        font-family: "Courier", monospace;
+      }
+
+      #thankyou {
+        font-size: clamp(30px, 10vw, 60px);
+        margin-bottom: 20px;
+        font-weight: bold;
+      }
+
+      /* FIX ANTI GEPENG */
+      #rizz {
+        width: 100%;
+        max-width: 350px; /* Batas lebar maksimal di desktop */
+        height: auto;     /* Biar tingginya ngikutin lebar (proporsional) */
+        aspect-ratio: auto; /* Mempertahankan rasio asli gambar/gif */
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(255, 148, 148, 0.3);
+        margin-bottom: 20px;
+      }
+
+      /* Efek Bunga Jatuh */
+      .flower {
+        position: fixed;
+        top: -20px;
+        z-index: 9999;
+        pointer-events: none;
+        animation: fall linear forwards;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+
+      audio {
+        margin: 20px 0;
+        width: 100%;
+        max-width: 300px;
+      }
+
+      h1 {
+        font-size: clamp(18px, 5vw, 28px);
+        margin-bottom: 15px;
+      }
+
+      .button {
+        padding: 12px 25px;
+        font-size: 18px;
+        cursor: pointer;
+        background-color: #ffe3e1;
+        color: #e67373;
+        border-radius: 12px;
+        border: 2px solid #ffe3e1;
+        font-family: "Courier", monospace;
+        transition: 0.3s;
+      }
+
+      .button:hover {
+        background-color: #ff9494;
+        color: #ffe3e1;
+      }
+
+      /* Responsif Khusus HP yang layarnya pendek */
+      @media (max-height: 600px) {
+        #rizz {
+          max-width: 200px; /* Perkecil di HP pendek biar muat 1 layar */
+        }
+        #thankyou {
+          margin-bottom: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="thankyou"><b>Thank you ❤️</b></div>
+
+    <img id="rizz" src="rizz.gif" alt="rizzler god" />
+    
+    <audio controls autoplay loop>
+      <source src="congratulations.mp3" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <h1>Don't go yet!</h1>
+    
+    <button class="button" onclick="location.href='date.html'">
+      Click Me
+    </button>
+
+    <script>
+      function startFlowerRain() {
+        const flowerCount = 40; 
+        const flowers = ['🌸', '🌹', '🌺', '🌷', '❤️']; 
+
+        for (let i = 0; i < flowerCount; i++) {
+          setTimeout(() => {
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 2 + 's';
+            flower.style.fontSize = Math.random() * 20 + 15 + 'px';
+            
+            document.body.appendChild(flower);
+
+            setTimeout(() => {
+              flower.remove();
+            }, 5000);
+          }, i * 200); 
+        }
+      }
+      
+      window.onload = startFlowerRain;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Food Selection</title>
+    <link rel="stylesheet" href="css/food.css" />
+    <style>
+      /* Fix Responsif agar rapi di semua HP */
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        text-align: center;
+        background-color: #fff5e4;
+        color: #ff9494;
+        font-family: "Courier", monospace;
+      }
+
+      #foodquestion {
+        font-size: clamp(24px, 7vw, 45px);
+        margin-bottom: 30px;
+        width: 100%;
+        font-weight: bold;
+      }
+
+      .food-selection {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 800px; /* Dipersempit agar 5 menu lebih rapi */
+      }
+
+      .food-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 150px;
+      }
+
+      .food-item img {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid #ff9494;
+        padding: 5px;
+        margin-bottom: 10px;
+        background-color: white;
+        transition: transform 0.3s;
+      }
+
+      .food-item img:hover {
+        transform: scale(1.1);
+      }
+
+      .food-item label {
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        line-height: 1.2;
+      }
+
+      .button {
+        margin-top: 40px;
+        padding: 12px 25px;
+        font-size: 18px;
+        cursor: pointer;
+        margin-bottom: 30px;
+        background-color: #ffe3e1;
+        color: #e67373;
+        border-radius: 12px;
+        border: 2px solid #ffe3e1;
+        font-family: "Courier", monospace;
+        transition: 0.3s;
+      }
+
+      .button:hover {
+        background-color: #ff9494;
+        color: #ffe3e1;
+      }
+
+      @media (max-width: 380px) {
+        .food-item {
+          width: 45%;
+        }
+        .food-item img {
+          width: 110px;
+          height: 110px;
+        }
+        .food-item label {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="foodquestion">
+      <b>What food would you like to eat?</b>
+    </div>
+
+    <div class="food-selection">
+      <div class="food-item">
+        <img src="food/food.jpg" alt="Grilled Fish " />
+        <label>
+          <input type="checkbox" name="food" value="Grilled Fish" />
+          Grilled Fish
+        </label>
+      </div>
+
+      <div class="food-item">
+        <img src="food/food.png" alt="Happy Chicken" />
+        <label>
+          <input type="checkbox" name="food" value="Happy Chicken" /> 
+          Happy Chicken
+        </label>
+      </div>
+
+      <div class="food-item">
+        <img src="food/food2.png" alt="Pasta" />
+        <label>
+          <input type="checkbox" name="food" value="Pasta" /> 
+          Pasta
+        </label>
+      </div>
+
+      <div class="food-item">
+        <img src="food/food4.jpg" alt="Sushi" />
+        <label>
+          <input type="checkbox" name="food" value="Sushi" /> 
+          Sushi
+        </label>
+      </div>
+
+      <div class="food-item">
+        <img src="food/okan1.png" alt="Me" />
+        <label>
+          <input type="checkbox" name="food" value="Me" /> 
+          Me
+        </label>
+      </div>
+    </div>
+
+    <button class="button" onclick="location.href='dessert.html'">
+      Continue
+    </button>
+  </body>
+</html>

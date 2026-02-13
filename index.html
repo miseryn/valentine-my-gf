@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine</title>
+    <link rel="stylesheet" href="css/valentine.css" />
+    <style>
+      /* Style tambahan untuk memastikan responsif di semua HP */
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+        overflow-x: hidden;
+      }
+
+      .button-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap; /* Tombol akan turun jika terlalu besar */
+        margin-top: 20px;
+      }
+
+      #okanimage {
+        max-width: 100%; /* Gambar tidak akan luber keluar layar HP */
+        height: auto;
+        margin-top: 20px;
+        border-radius: 15px;
+      }
+
+      /* Mencegah teks judul terlalu raksasa di HP kecil */
+      #valentineQuestion {
+        font-size: clamp(24px, 8vw, 50px);
+        text-align: center;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="valentineQuestion"><b>Will you be my valentine?</b></div>
+    
+    <div class="button-container">
+      <button class="answerButton" onclick="location.href='thankyou.html'">
+        Yes
+      </button>
+      <button class="answerButton" id="noButton">NO</button>
+    </div>
+    
+    <img src="okan1.png" alt="cat asking question" class="responsive" id="okanimage" />
+
+    <script>
+      const catPhotos = ["okan1.png", "okan2.png", "kecewa.jpg", "kecewa1.jpg"];
+      let currentPhotoIndex = 0;
+
+      document
+        .getElementById("noButton")
+        .addEventListener("click", function () {
+          var yesButton = document.querySelector(
+            'button[onclick*="thankyou.html"]'
+          );
+          var currentFontSize = parseInt(
+            window.getComputedStyle(yesButton).fontSize
+          );
+          
+          if (currentFontSize < 100) {
+            yesButton.style.fontSize = currentFontSize + 15 + "px";
+          }
+
+          var catImg = document.getElementById("okanimage");
+          
+          if (currentPhotoIndex < catPhotos.length - 1) 
+          {
+            currentPhotoIndex++;
+            catImg.src = catPhotos[currentPhotoIndex];
+          }
+
+          const messages = 
+          [
+            "Are you sure?",
+            "Serious??????",
+            "Are you serious? You’re not joking??",
+            "You're breaking my heart! :("
+          ];
+          this.innerText = messages[currentPhotoIndex] || "No? :(";
+        });
+    </script>
+  </body>
+</html>
