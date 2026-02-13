@@ -1,0 +1,88 @@
+/* --- lastpage.css --- */
+
+/* Reset dasar agar tidak ada scroll aneh */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  text-align: center;
+  padding: 20px;
+  font-family: "Courier", monospace;
+  background-color: #fff5e4;
+  color: #ff9494;
+  overflow-x: hidden; /* Supaya tidak ada scroll horizontal */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+#thankyou {
+  /* Font adaptif: mengecil di HP, maksimal 50px di laptop */
+  font-size: clamp(26px, 8vw, 50px);
+  margin-bottom: 20px;
+  font-weight: bold;
+  line-height: 1.2;
+  padding: 0 10px;
+}
+
+#rizz {
+  margin-bottom: 20px;
+  width: 90%; /* Mengikuti lebar layar HP */
+  max-width: 300px; /* Ukuran maksimal di laptop */
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(255, 148, 148, 0.2);
+  display: block;
+}
+
+.button {
+  padding: 12px 25px;
+  font-size: 18px;
+  cursor: pointer;
+  margin: 10px;
+  font-family: "Courier", monospace;
+  background-color: #ffe3e1;
+  color: #e67373;
+  border-radius: 12px;
+  border: 2px solid #ffe3e1;
+  box-shadow: 1px 1px 2px #ff9494;
+  transition: 0.3s ease;
+  text-decoration: none; /* Jika tombolnya berupa link <a> */
+  display: inline-block;
+}
+
+.button:hover {
+  background-color: #ff9494;
+  color: #ffe3e1;
+  border: 2px solid #ff9494;
+  box-shadow: 1px 1px 2px #ffe3e1;
+  transform: translateY(-3px); /* Efek melayang dikit */
+}
+
+/* Memastikan gambar tetap responsif */
+.responsive {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+}
+
+/* Penyesuaian khusus HP */
+@media screen and (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+  
+  #thankyou {
+    margin-top: 10px;
+  }
+  
+  .button {
+    width: 80%; /* Tombol lebih lebar di HP agar mudah dipencet */
+    font-size: 16px;
+  }
+}

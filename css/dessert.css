@@ -1,0 +1,110 @@
+/* --- dessert.css --- */
+
+/* Reset dasar agar padding tidak merusak lebar layar */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  text-align: center;
+  padding: 20px;
+  font-family: "Courier", monospace;
+  background-color: #fff5e4;
+  color: #ff9494;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#dessertquestion {
+  /* Font adaptif: mengecil di HP agar tidak memenuhi layar */
+  font-size: clamp(26px, 8vw, 50px);
+  margin-top: 20px;
+  margin-bottom: 30px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+/* Container utama pembungkus dessert-item */
+.dessert-selection {
+  display: flex;
+  flex-wrap: wrap; /* Supaya otomatis turun ke baris baru */
+  justify-content: center;
+  gap: 15px; /* Jarak antar kotak dessert */
+  width: 100%;
+  max-width: 1000px;
+}
+
+.dessert-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px;
+  color: #ff9494;
+  width: 160px; /* Lebar standar per item */
+}
+
+.dessert-item img {
+  /* Ukuran gambar disesuaikan agar pas di layar HP */
+  height: 150px;
+  width: 150px;
+  border-radius: 50%;
+  border: 5px solid #ff9494;
+  object-fit: cover;
+  padding: 5px;
+  background-color: white;
+  transition: transform 0.3s ease;
+}
+
+/* Efek hover biar lebih interaktif */
+.dessert-item img:hover {
+  transform: scale(1.1);
+}
+
+.dessert-item label {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.button {
+  padding: 12px 25px;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 40px;
+  margin-bottom: 30px;
+  font-family: "Courier", monospace;
+  background-color: #ffe3e1;
+  color: #e67373;
+  border-radius: 12px;
+  border: 2px solid #ffe3e1;
+  transition: 0.3s;
+}
+
+.button:hover {
+  background-color: #ff9494;
+  color: #ffe3e1;
+  border: 2px solid #ff9494;
+}
+
+/* --- Penyesuaian khusus layar HP --- */
+@media screen and (max-width: 400px) {
+  .dessert-item {
+    width: 44%; /* Menampilkan 2 kolom di HP */
+    margin: 5px;
+  }
+  .dessert-item img {
+    height: 110px;
+    width: 110px;
+  }
+  .dessert-item label {
+    font-size: 14px;
+  }
+}

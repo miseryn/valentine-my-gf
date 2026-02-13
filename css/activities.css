@@ -1,0 +1,108 @@
+/* --- activities.css --- */
+
+/* Reset dasar agar perhitungan lebar layar akurat */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  text-align: center;
+  margin: 0;
+  padding: 20px; /* Memberi ruang di pinggir layar HP */
+  font-family: "Courier", monospace;
+  background-color: #fff5e4;
+  color: #ff9494;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+#activityquestion {
+  /* Menggunakan clamp agar font mengecil otomatis di HP (min 24px, max 50px) */
+  font-size: clamp(24px, 8vw, 50px);
+  margin-top: 20px;
+  margin-bottom: 30px;
+  font-weight: bold;
+}
+
+/* Container untuk membungkus item-item agar bisa turun ke bawah (wrap) */
+.activities-selection {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px; /* Jarak antar item */
+  width: 100%;
+  max-width: 1000px;
+}
+
+.activity-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px;
+  color: #ff9494;
+  width: 160px; /* Lebar container tiap pilihan */
+}
+
+.activity-item img {
+  /* Ukuran gambar disesuaikan agar tidak terlalu raksasa di layar HP */
+  height: 150px;
+  width: 150px;
+  border-radius: 50%;
+  border: 5px solid #ff9494;
+  object-fit: cover;
+  padding: 5px;
+  background-color: white; /* Memberi efek frame pada gambar */
+  transition: transform 0.3s ease;
+}
+
+/* Efek interaktif saat gambar disentuh/hover */
+.activity-item img:hover {
+  transform: scale(1.05);
+}
+
+.activity-item label {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.button {
+  padding: 12px 25px;
+  font-size: 18px;
+  cursor: pointer;
+  margin-top: 40px;
+  margin-bottom: 30px;
+  font-family: "Courier", monospace;
+  background-color: #ffe3e1;
+  color: #e67373;
+  border-radius: 12px;
+  border: 2px solid #ffe3e1;
+  transition: 0.3s;
+}
+
+.button:hover {
+  background-color: #ff9494;
+  color: #ffe3e1;
+  border: 2px solid #ff9494;
+}
+
+/* --- Responsive Fix untuk HP Layar Kecil --- */
+@media screen and (max-width: 400px) {
+  .activity-item {
+    width: 45%; /* Menampilkan 2 kolom di layar sempit */
+    margin: 5px;
+  }
+  .activity-item img {
+    height: 120px;
+    width: 120px;
+  }
+  .activity-item label {
+    font-size: 14px;
+  }
+}
